@@ -126,3 +126,279 @@
     border-bottom: 2px solid #3f3f46;
     background: #000;
     cursor: pointer;
+  }
+  .video-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 40px;
+    background: #ef4444;
+    border: 2px solid #fff;
+    box-shadow: 3px 3px 0 #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, background 0.1s;
+  }
+  .play-btn::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 9px 0 9px 16px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .video-wrapper:hover .play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #dc2626;
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-fallback {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: #ef4444;
+    text-decoration: none;
+  }
+  .yt-fallback:hover {
+    text-decoration: underline;
+  }
+
+  /* Reveal Animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <section class="reveal" style="text-align:center;max-width:600px;margin:0 auto 56px;">
+      <div class="hero-title-row">
+        <img src="pfp.png" alt="kupferhupfer profile pic" class="pfp" onerror="this.style.display='none'">
+        <h1 style="font-family:'Press Start 2P',monospace;font-size:24px;margin:0;">kupferhupfer</h1>
+      </div>
+      <p style="color:#a1a1aa;font-size:21px;line-height:1.5;margin:0 0 28px;">aka nectrus / nectrusisgood / griabe</p>
+
+      <div class="social-grid">
+        <!-- Row 1, Col 1: YouTube -->
+        <a href="https://www.youtube.com/@nectrusisgood" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+
+        <!-- Row 1, Col 2: Instagram -->
+        <a href="https://instagram.com/kupferhupfer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ig-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="35%" stop-color="#fa7e1e"/>
+                <stop offset="65%" stop-color="#d62976"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad)"/>
+            <circle cx="12" cy="12" r="4.5" stroke="#111" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="#111"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <!-- Row 1, Col 3: Twitter / X -->
+        <a href="https://x.com/nectrusisgood" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="#d4d4d8" aria-hidden="true">
+            <path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.2-8.3L2 2h6.4l4.4 5.8L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/>
+          </svg>
+          <span>Twitter/X</span>
+        </a>
+
+        <!-- Row 2, Col 1: YouTube 2 (directly under YouTube) -->
+        <a href="https://www.youtube.com/@griabeontop" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          <span>Youtube 2</span>
+        </a>
+
+        <!-- Row 2, Col 2: Discord -->
+        <a href="https://discord.gg/6YE3KzxHvh" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="#5865f2" aria-hidden="true">
+            <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.5C.6 9.1-.2 13.6.2 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-.9l.5-.4a14.1 14.1 0 0 0 12 0l.5.4a13 13 0 0 1-2 .9l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.1-.8-9.5-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+
+        <!-- Row 2, Col 3: Spotify -->
+        <a href="https://open.spotify.com/user/him7m0dtvbm6c5u171ldc2rr0?si=dafe758ea35a4ff5" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg class="social-bg-icon" viewBox="0 0 24 24" fill="#1db954" aria-hidden="true">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.3-.7.4-1 .2-2.7-1.6-6-2-10-1.1-.4.1-.8-.2-.9-.5-.1-.4.2-.8.5-.9 4.3-1 8-.6 11 1.2.4.2.5.7.4 1.1zm1.5-3.3c-.3.4-.8.5-1.2.3-3-1.9-7.6-2.4-11.2-1.3-.5.1-.9-.1-1.1-.6-.1-.5.1-.9.6-1.1 4.1-1.2 9.1-.6 12.6 1.5.4.2.5.8.3 1.2zm.1-3.4c-3.6-2.1-9.6-2.3-13.1-1.3-.6.2-1.1-.2-1.3-.7-.2-.6.2-1.1.7-1.3 4-1.2 10.6-1 14.8 1.5.5.3.7 1 .4 1.5-.3.5-1 .6-1.5.3z"/>
+          </svg>
+          <span>Spotify</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="reveal" style="font-family:'Press Start 2P',monospace;font-size:14px;margin:0 0 24px;color:#ef4444;">★ YOUTUBE SHOWCASE</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+
+        <!-- 1st Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="nIK7hYzub6U" data-title="i wanna date her">
+            <img src="https://i.ytimg.com/vi/nIK7hYzub6U/hqdefault.jpg" alt="i wanna date her">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">i wanna date her</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "I Wanna Date Her" by Fried By Fluoride</div>
+            <a href="https://www.youtube.com/watch?v=nIK7hYzub6U" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 2nd Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="6ywUuMgxYTg" data-title="bipolar">
+            <img src="https://i.ytimg.com/vi/6ywUuMgxYTg/hqdefault.jpg" alt="bipolar">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">bipolar</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "bipolar" by wifiskeleton</div>
+            <a href="https://www.youtube.com/watch?v=6ywUuMgxYTg" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 3rd Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="RJWJw3CUBKk" data-title="shes too perfect">
+            <img src="https://i.ytimg.com/vi/RJWJw3CUBKk/hqdefault.jpg" alt="shes too perfect">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">shes too perfect</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "She's Too Perfect" by blehh</div>
+            <a href="https://www.youtube.com/watch?v=RJWJw3CUBKk" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 4th Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="Bo9qWqUqWWY" data-title="awful">
+            <img src="https://i.ytimg.com/vi/Bo9qWqUqWWY/hqdefault.jpg" alt="awful">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">awful</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "awful" by rosa</div>
+            <a href="https://www.youtube.com/watch?v=Bo9qWqUqWWY" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 5th Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="2Mdgt2LmGpk" data-title="birthday">
+            <img src="https://i.ytimg.com/vi/2Mdgt2LmGpk/hqdefault.jpg" alt="birthday">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">birthday</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "birthday" by wifiskeleton</div>
+            <a href="https://www.youtube.com/watch?v=2Mdgt2LmGpk" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 6th Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="lPyfSeex-_Y" data-title="nope ur too late i already died">
+            <img src="https://i.ytimg.com/vi/lPyfSeex-_Y/hqdefault.jpg" alt="nope ur too late i already died">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">nope ur too late i already died</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">a cover of "nope ur too late i already died" by wifiskeleton</div>
+            <a href="https://www.youtube.com/watch?v=lPyfSeex-_Y" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- 7th Video -->
+        <div class="video-card reveal">
+          <div class="video-wrapper yt-lite" data-id="yrVqcdSDeWs" data-title="7 covers">
+            <img src="https://i.ytimg.com/vi/yrVqcdSDeWs/hqdefault.jpg" alt="7 covers">
+            <div class="play-btn"></div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">7 covers</div>
+            <div style="font-size:18px;color:#a1a1aa;margin-top:8px;">6 other covers + a cover of "All Da Same" by YT</div>
+            <a href="https://www.youtube.com/watch?v=yrVqcdSDeWs" target="_blank" rel="noopener noreferrer" class="yt-fallback">↗ OPEN ON YOUTUBE</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Reveal animation
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal:not(.video-card)').forEach((el) => {
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.video-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 100}ms`;
+      observer.observe(card);
+    });
+
+    // Click-to-play lite YouTube embeds (instant page load)
+    document.querySelectorAll('.yt-lite').forEach((wrapper) => {
+      wrapper.addEventListener('click', () => {
+        const id = wrapper.dataset.id;
+        const title = wrapper.dataset.title;
+        wrapper.innerHTML = `<iframe
+          src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0"
+          title="${title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>`;
+      });
+    });
+  </script>
+</body>
+</html>
