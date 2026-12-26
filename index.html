@@ -31,7 +31,7 @@
     width: 56px;
     height: 56px;
     object-fit: cover;
-    image-rendering: pixelated; /* Keeps pixel art crisp */
+    image-rendering: pixelated;
     border: 2px solid #e4e4e7;
     box-shadow: 3px 3px 0 #000;
     background: #1a1a1a;
@@ -82,6 +82,45 @@
     overflow: hidden;
     border-bottom: 2px solid #3f3f46;
     background: #000;
+    cursor: pointer;
+  }
+  .video-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 40px;
+    background: #ef4444;
+    border: 2px solid #fff;
+    box-shadow: 3px 3px 0 #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, background 0.1s;
+  }
+  .play-btn::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 9px 0 9px 16px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .video-wrapper:hover .play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #dc2626;
   }
   .video-wrapper iframe {
     position: absolute;
@@ -139,14 +178,9 @@
 
         <!-- 1st Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/nIK7hYzub6U"
-              title="i wanna date her"
-              loading="eager"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="nIK7hYzub6U" data-title="i wanna date her">
+            <img src="https://i.ytimg.com/vi/nIK7hYzub6U/hqdefault.jpg" alt="i wanna date her">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">i wanna date her</div>
@@ -157,13 +191,9 @@
 
         <!-- 2nd Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/6ywUuMgxYTg"
-              title="bipolar"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="6ywUuMgxYTg" data-title="bipolar">
+            <img src="https://i.ytimg.com/vi/6ywUuMgxYTg/hqdefault.jpg" alt="bipolar">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">bipolar</div>
@@ -174,13 +204,9 @@
 
         <!-- 3rd Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/RJWJw3CUBKk"
-              title="shes too perfect"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="RJWJw3CUBKk" data-title="shes too perfect">
+            <img src="https://i.ytimg.com/vi/RJWJw3CUBKk/hqdefault.jpg" alt="shes too perfect">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">shes too perfect</div>
@@ -191,13 +217,9 @@
 
         <!-- 4th Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/Bo9qWqUqWWY"
-              title="awful"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="Bo9qWqUqWWY" data-title="awful">
+            <img src="https://i.ytimg.com/vi/Bo9qWqUqWWY/hqdefault.jpg" alt="awful">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">awful</div>
@@ -208,13 +230,9 @@
 
         <!-- 5th Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/2Mdgt2LmGpk"
-              title="birthday"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="2Mdgt2LmGpk" data-title="birthday">
+            <img src="https://i.ytimg.com/vi/2Mdgt2LmGpk/hqdefault.jpg" alt="birthday">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">birthday</div>
@@ -225,13 +243,9 @@
 
         <!-- 6th Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/lPyfSeex-_Y"
-              title="nope ur too late i already died"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="lPyfSeex-_Y" data-title="nope ur too late i already died">
+            <img src="https://i.ytimg.com/vi/lPyfSeex-_Y/hqdefault.jpg" alt="nope ur too late i already died">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">nope ur too late i already died</div>
@@ -242,13 +256,9 @@
 
         <!-- 7th Video -->
         <div class="video-card reveal">
-          <div class="video-wrapper">
-            <iframe
-              data-src="https://www.youtube.com/embed/yrVqcdSDeWs"
-              title="7 covers"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
+          <div class="video-wrapper yt-lite" data-id="yrVqcdSDeWs" data-title="7 covers">
+            <img src="https://i.ytimg.com/vi/yrVqcdSDeWs/hqdefault.jpg" alt="7 covers">
+            <div class="play-btn"></div>
           </div>
           <div style="padding:14px;">
             <div style="font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;">7 covers</div>
@@ -272,24 +282,27 @@
       });
     }, { threshold: 0.12 });
 
-    // Header and section title reveal immediately
     document.querySelectorAll('.reveal:not(.video-card)').forEach((el) => {
       observer.observe(el);
     });
 
-    // Video cards reveal strictly in order (0ms, 100ms, 200ms, ...)
     document.querySelectorAll('.video-card').forEach((card, i) => {
       card.style.transitionDelay = `${i * 100}ms`;
       observer.observe(card);
     });
 
-    // Load videos 2–7 strictly after the 1st one starts
-    const delayedIframes = document.querySelectorAll('iframe[data-src]');
-    delayedIframes.forEach((iframe, i) => {
-      setTimeout(() => {
-        iframe.src = iframe.getAttribute('data-src');
-        iframe.removeAttribute('data-src');
-      }, 250 * (i + 1));
+    // Click-to-play lite YouTube embeds (instant page load)
+    document.querySelectorAll('.yt-lite').forEach((wrapper) => {
+      wrapper.addEventListener('click', () => {
+        const id = wrapper.dataset.id;
+        const title = wrapper.dataset.title;
+        wrapper.innerHTML = `<iframe
+          src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0"
+          title="${title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>`;
+      });
     });
   </script>
 </body>
