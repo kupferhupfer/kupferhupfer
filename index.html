@@ -137,7 +137,7 @@
       <h2 class="reveal" style="font-family:'Press Start 2P',monospace;font-size:14px;margin:0 0 24px;color:#ef4444;">★ YOUTUBE SHOWCASE</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
 
-        <!-- 1st Video: loads immediately -->
+        <!-- 1st Video -->
         <div class="video-card reveal">
           <div class="video-wrapper">
             <iframe
@@ -272,11 +272,15 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach((el, index) => {
-      if (el.classList.contains('video-card')) {
-        el.style.transitionDelay = `${(index % 3) * 90}ms`;
-      }
+    // Header and section title reveal immediately
+    document.querySelectorAll('.reveal:not(.video-card)').forEach((el) => {
       observer.observe(el);
+    });
+
+    // Video cards reveal strictly in order (0ms, 100ms, 200ms, ...)
+    document.querySelectorAll('.video-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 100}ms`;
+      observer.observe(card);
     });
 
     // Load videos 2–7 strictly after the 1st one starts
@@ -285,7 +289,7 @@
       setTimeout(() => {
         iframe.src = iframe.getAttribute('data-src');
         iframe.removeAttribute('data-src');
-      }, 250 * (i + 1)); // 250ms apart: #2 at 0.25s, #3 at 0.5s, etc.
+      }, 250 * (i + 1));
     });
   </script>
 </body>
